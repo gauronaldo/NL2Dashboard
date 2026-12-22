@@ -1,0 +1,18 @@
+{
+  "name": "Bất động sản mô phỏng 2026",
+  "description": "Dữ liệu giả, không có thông tin cá nhân; đơn vị tiền: triệu VND.",
+  "tables": {
+    "regions": ["region_id", "region_name"],
+    "projects": ["project_id", "region_id", "project_name"],
+    "units": ["unit_id", "project_id", "list_price_million"],
+    "bookings": ["booking_id", "unit_id", "quarter", "status", "booking_value_million"],
+    "payments": ["payment_id", "booking_id", "quarter", "amount_million"]
+  },
+  "relations": ["regions.region_id = projects.region_id", "projects.project_id = units.project_id", "units.unit_id = bookings.unit_id", "bookings.booking_id = payments.booking_id"],
+  "metrics": {
+    "booking_value": {"label": "Giá trị đặt mua", "unit": "triệu VND", "definition": "Tổng booking_value_million của booking active; không tính booking cancelled.", "formula": "SUM(booking_value_million) sau khử trùng booking_id và lọc status = active", "lineage": ["bookings", "units", "projects", "regions"]},
+    "collected_cash": {"label": "Tiền đã thu", "unit": "triệu VND", "definition": "Tổng amount_million theo quý thanh toán; loại thanh toán cho booking cancelled.", "formula": "SUM(payments.amount_million WHERE linked booking.status = active)", "lineage": ["payments", "bookings", "units", "projects", "regions"]},
+    "booking_count": {"label": "Số giao dịch", "unit": "giao dịch", "definition": "Đếm booking active duy nhất theo booking_id.", "formula": "COUNT(DISTINCT bookings.booking_id WHERE status = active)", "lineage": ["bookings", "units", "projects", "regions"]}
+  },
+  "ambiguities": ["'Doanh thu' có thể là giá trị đặt mua hoặc tiền đã thu.", "Quý đặt mua và quý thanh toán có thể khác nhau."]
+}

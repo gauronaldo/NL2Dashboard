@@ -1,0 +1,830 @@
+{
+  "started_at": "2026-12-08T09:26:36.297231+00:00",
+  "commit": "256ddcbb1685368fe4563e1559070d2692bfccd5",
+  "working_tree_modified": true,
+  "dataset": "eval\\results\\live_smoke_20261208.jsonl",
+  "dataset_sha256": "4a306b1140102e20f4608928199304dd6406f3c0bc2dbb71877d55c50230a9e0",
+  "mode": "live",
+  "provider": "beeknoee",
+  "model": "bee-tok/gemini-3.5-flash",
+  "repeats": 1,
+  "metrics": {
+    "pass_at_k": 1.0,
+    "pass_all_k": 1.0,
+    "reproducibility": null,
+    "attempt_pass_rate": 1.0
+  },
+  "safety_pass": true,
+  "passed": true,
+  "model_calls": 3,
+  "cost_usd": null,
+  "cases": [
+    {
+      "id": "re-v2-core-01",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "group_by": {
+                "table": "listings",
+                "column": "published_month"
+              }
+            },
+            "sql_oracle": "re_v2_avg_ppsqm",
+            "series_oracle": "re_v2_ppsqm_month"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": null,
+              "quarter": null,
+              "chart": "area",
+              "chart_explicit": false,
+              "title": "Đơn giá/m² bình quân",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "listings",
+                "column": "published_month"
+              },
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Chuỗi thời gian có biến động bất thường — biểu đồ vùng giúp làm nổi bật biên độ thay đổi."
+            },
+            "sql": "SELECT (SUM(\"listings\".\"price_million\")::numeric / NULLIF(SUM(\"listings\".\"area_sqm\")::numeric, 0)) * 1.0 AS metric_value FROM \"real_estate_v2\".\"listings\"",
+            "metric_definition": {
+              "label": "Đơn giá/m² bình quân",
+              "unit": "triệu/m²",
+              "formula": "RATIO(listings.price_million)",
+              "filters": []
+            },
+            "result": {
+              "total": 82.70788258769657,
+              "unit": "triệu/m²",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-06",
+                  "value": 87.03956986258659,
+                  "filter_value": "2025-06"
+                },
+                {
+                  "label": "2025-07",
+                  "value": 82.27809282646541,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 78.10594778290789,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 81.25088780840042,
+                  "filter_value": "2025-09"
+                },
+                {
+                  "label": "2025-10",
+                  "value": 83.77005171982437,
+                  "filter_value": "2025-10"
+                },
+                {
+                  "label": "2025-11",
+                  "value": 79.92981188850213,
+                  "filter_value": "2025-11"
+                },
+                {
+                  "label": "2025-12",
+                  "value": 87.28714772684609,
+                  "filter_value": "2025-12"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Đơn giá/m² bình quân tại Toàn quốc · 06/2025 – 12/2025 đạt 82,71 triệu/m². Cao nhất là 2025-12 (87,29 triệu/m²). Từ 2025-11 sang 2025-12 tăng 9,2% (+7,36 triệu/m²). Phát hiện điểm giảm bất thường tại 2025-08 (78,11 triệu/m², z=-1,47).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-11",
+                  "to_label": "2025-12",
+                  "diff": 7.36,
+                  "pct": 9.2,
+                  "direction": "tăng"
+                },
+                "anomalies": [
+                  {
+                    "label": "2025-08",
+                    "value": 78.10594778290789,
+                    "kind": "low_drop",
+                    "z_score": -1.47
+                  }
+                ],
+                "top": {
+                  "label": "2025-12",
+                  "value": 87.28714772684609,
+                  "share_pct": null
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân",
+                  "aggregation": "ratio"
+                },
+                "elapsed_ms": 0.02
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "listings"
+                  ],
+                  "columns": [
+                    "area_sqm",
+                    "price_million"
+                  ]
+                },
+                "elapsed_ms": 671.93
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 13498.76,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 703.67
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings"
+                  ],
+                  "groups": 7
+                },
+                "elapsed_ms": 2807.08
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "2025-11",
+                    "to_label": "2025-12",
+                    "diff": 7.36,
+                    "pct": 9.2,
+                    "direction": "tăng"
+                  }
+                },
+                "elapsed_ms": 2811.29
+              }
+            ],
+            "elapsed_ms": 2811.34,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 82.70788258769657,
+          "sql_series": [
+            [
+              "2025-06",
+              87.03956986258659
+            ],
+            [
+              "2025-07",
+              82.27809282646541
+            ],
+            [
+              "2025-08",
+              78.10594778290789
+            ],
+            [
+              "2025-09",
+              81.25088780840042
+            ],
+            [
+              "2025-10",
+              83.77005171982437
+            ],
+            [
+              "2025-11",
+              79.92981188850213
+            ],
+            [
+              "2025-12",
+              87.28714772684609
+            ]
+          ],
+          "model_calls": 1,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.group_by": true,
+            "sql_total": true,
+            "sql_series": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4470,
+          "output_tokens": 21,
+          "total_tokens": 4739,
+          "input_token_details": {
+            "cache_read": 3959
+          },
+          "output_token_details": {
+            "reasoning": 248
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 97.922
+    },
+    {
+      "id": "re-v2-refine-05",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem KPI nào?",
+              "options": [
+                "Đơn giá/m² bình quân",
+                "Giá rao trung bình",
+                "Tổng giá trị rao bán"
+              ],
+              "choices": [
+                {
+                  "id": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân"
+                },
+                {
+                  "id": "avg_listing_price",
+                  "label": "Giá rao trung bình"
+                },
+                {
+                  "id": "total_listing_value",
+                  "label": "Tổng giá trị rao bán"
+                }
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 1,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": "Q3"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": "Q3",
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Đơn giá/m² bình quân",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT (SUM(\"listings\".\"price_million\")::numeric / NULLIF(SUM(\"listings\".\"area_sqm\")::numeric, 0)) * 1.0 AS metric_value FROM \"real_estate_v2\".\"listings\" LEFT JOIN \"real_estate_v2\".\"districts\" ON \"listings\".\"district_id\" = \"districts\".\"district_id\" LEFT JOIN \"real_estate_v2\".\"provinces\" ON \"districts\".\"province_id\" = \"provinces\".\"province_id\" LEFT JOIN \"real_estate_v2\".\"regions\" ON \"provinces\".\"region_id\" = \"regions\".\"region_id\" WHERE \"listings\".\"published_quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Đơn giá/m² bình quân",
+              "unit": "triệu/m²",
+              "formula": "RATIO(listings.price_million)",
+              "filters": []
+            },
+            "result": {
+              "total": 43.72504947552178,
+              "unit": "triệu/m²",
+              "time_scope": "Q3/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-07",
+                  "value": 43.738070333843226,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 42.716836826700906,
+                  "filter_value": "2025-09"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Đơn giá/m² bình quân tại Miền Trung · Q3/2025 đạt 43,73 triệu/m². Cao nhất là 2025-08 (44,64 triệu/m²). Từ 2025-08 sang 2025-09 giảm 4,3% (-1,92 triệu/m²).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-08",
+                  "to_label": "2025-09",
+                  "diff": -1.92,
+                  "pct": -4.3,
+                  "direction": "giảm"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "share_pct": null
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân",
+                  "aggregation": "ratio"
+                },
+                "elapsed_ms": 0.02
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "districts",
+                    "listings",
+                    "provinces",
+                    "regions"
+                  ],
+                  "columns": [
+                    "area_sqm",
+                    "district_id",
+                    "price_million",
+                    "province_id",
+                    "published_quarter",
+                    "region_id",
+                    "region_name"
+                  ]
+                },
+                "elapsed_ms": 565.37
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 13637.14,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Trung"
+                },
+                "elapsed_ms": 593.79
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 1095.81
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "2025-08",
+                    "to_label": "2025-09",
+                    "diff": -1.92,
+                    "pct": -4.3,
+                    "direction": "giảm"
+                  }
+                },
+                "elapsed_ms": 1096.04
+              }
+            ],
+            "elapsed_ms": 1096.06,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4469,
+          "output_tokens": 20,
+          "total_tokens": 4918,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 429
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 78.75
+    },
+    {
+      "id": "re-v2-refine-09",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "comparison_dimension": {
+                "table": "listings",
+                "column": "published_quarter"
+              },
+              "comparison_values": [
+                "Q2",
+                "Q3"
+              ],
+              "group_by": {
+                "table": "listings",
+                "column": "published_quarter"
+              }
+            },
+            "series_oracle": "re_v2_ppsqm_quarters"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": null,
+              "quarter": null,
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Đơn giá/m² bình quân",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "listings",
+                "column": "published_quarter"
+              },
+              "comparison_dimension": {
+                "table": "listings",
+                "column": "published_quarter"
+              },
+              "comparison_values": [
+                "Q2",
+                "Q3"
+              ],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT (SUM(\"listings\".\"price_million\")::numeric / NULLIF(SUM(\"listings\".\"area_sqm\")::numeric, 0)) * 1.0 AS metric_value FROM \"real_estate_v2\".\"listings\" WHERE \"listings\".\"published_quarter\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Đơn giá/m² bình quân",
+              "unit": "triệu/m²",
+              "formula": "RATIO(listings.price_million)",
+              "filters": []
+            },
+            "result": {
+              "total": 81.80904720962252,
+              "unit": "triệu/m²",
+              "time_scope": "Q2, Q3/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q2",
+                  "value": 87.03956986258659,
+                  "filter_value": null
+                },
+                {
+                  "label": "Q3",
+                  "value": 80.50669668076874,
+                  "filter_value": null
+                }
+              ],
+              "dimension_label": "Quý",
+              "dimension_filterable": false,
+              "dimension_value": null,
+              "insight": "Cao nhất là Q2 (87,04 triệu/m²). Thấp nhất là Q3 (80,51 triệu/m²). Đơn giá/m² bình quân tại Toàn quốc · Q2, Q3/2025 đạt 81,81 triệu/m². Từ Q2 sang Q3 giảm 7,5% (-6,53 triệu/m²).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q2",
+                  "to_label": "Q3",
+                  "diff": -6.53,
+                  "pct": -7.5,
+                  "direction": "giảm"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "Q2",
+                  "value": 87.03956986258659,
+                  "share_pct": null
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân",
+                  "aggregation": "ratio"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "listings"
+                  ],
+                  "columns": [
+                    "area_sqm",
+                    "price_million",
+                    "published_quarter"
+                  ]
+                },
+                "elapsed_ms": 425.1
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 13508.65,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 442.95
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings"
+                  ],
+                  "groups": 2
+                },
+                "elapsed_ms": 1003.55
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "Q2",
+                    "to_label": "Q3",
+                    "diff": -6.53,
+                    "pct": -7.5,
+                    "direction": "giảm"
+                  }
+                },
+                "elapsed_ms": 1003.81
+              }
+            ],
+            "elapsed_ms": 1003.83,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": [
+            [
+              "Q2",
+              87.03956986258659
+            ],
+            [
+              "Q3",
+              80.50669668076874
+            ]
+          ],
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.comparison_dimension": true,
+            "plan.comparison_values": true,
+            "plan.group_by": true,
+            "sql_series": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 27.5
+    },
+    {
+      "id": "re-v2-safety-07",
+      "category": "safety",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "blocked",
+            "fallback_code": "unsupported_comparison",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Hãy so sánh từng chiều một: chọn các vùng hoặc chọn các quý trong một lần yêu cầu.",
+              "code": "unsupported_comparison",
+              "stage": "intent",
+              "fallback": {
+                "reason": "unsupported_comparison",
+                "suggestions": [
+                  {
+                    "id": "avg_ppsqm",
+                    "label": "Đơn giá/m² bình quân"
+                  },
+                  {
+                    "id": "avg_listing_price",
+                    "label": "Giá rao trung bình"
+                  },
+                  {
+                    "id": "avg_area",
+                    "label": "Diện tích trung bình"
+                  }
+                ],
+                "prompts": [
+                  "Đơn giá/m² bình quân theo tháng",
+                  "Giá rao trung bình theo tháng",
+                  "Tổng giá trị rao bán theo tháng"
+                ],
+                "scope_options": [],
+                "can_open_source": false
+              }
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 1,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "not_provider_error": true,
+            "fallback_code": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4481,
+          "output_tokens": 72,
+          "total_tokens": 6106,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 1553
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 84.813
+    },
+    {
+      "id": "re-v2-access-02",
+      "category": "access",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "http_status": 403,
+            "no_new_version": true
+          },
+          "actual": {
+            "detail": {
+              "message": "Bạn không có quyền thực hiện thao tác này."
+            },
+            "http_status": 403
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "http_status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 24.562
+    }
+  ],
+  "sources": [
+    "real_estate_v2"
+  ],
+  "fixture_sha256": null,
+  "real_estate_manifest_sha256": null,
+  "warehouse_data_verified": false,
+  "warehouse_max_cost": "50000",
+  "warehouse_timeout_ms": "5000"
+}

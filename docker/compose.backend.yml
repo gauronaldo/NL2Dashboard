@@ -1,0 +1,38 @@
+services:
+  backend:
+    build: ..
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./data/app.db}
+      WORKSPACE_DB_PATH: ${WORKSPACE_DB_PATH:-/app/data/workspace.sqlite3}
+      WAREHOUSE_DSN: ${WAREHOUSE_DSN:-postgresql://dashboard_reader:local_reader@postgres:5432/dashboard}
+      WAREHOUSE_CONNECT_TIMEOUT: ${WAREHOUSE_CONNECT_TIMEOUT:-10}
+      WAREHOUSE_MAX_COST: ${WAREHOUSE_MAX_COST:-50000}
+      WAREHOUSE_TIMEOUT_MS: ${WAREHOUSE_TIMEOUT_MS:-5000}
+      SOURCE_ENCRYPTION_KEY: ${SOURCE_ENCRYPTION_KEY:-}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      BEEKNOEE_API_KEY: ${BEEKNOEE_API_KEY:-}
+      BEEKNOEE_BASE_URL: ${BEEKNOEE_BASE_URL:-https://platform.beeknoee.com/api/v1}
+      MODEL_CLASSIFY: ${MODEL_CLASSIFY:-gpt-4o-mini}
+      MODEL_GENERATE: ${MODEL_GENERATE:-gpt-4o}
+      MODEL_JUDGE: ${MODEL_JUDGE:-gpt-4o-mini}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.7}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-${LANGCHAIN_TRACING_V2:-false}}
+      LANGCHAIN_TRACING_V2: ${LANGSMITH_TRACING:-${LANGCHAIN_TRACING_V2:-false}}
+      LANGCHAIN_API_KEY: ${LANGCHAIN_API_KEY:-}
+      LANGCHAIN_PROJECT: ${LANGCHAIN_PROJECT:-ai20k-agent}
+      LANGCHAIN_ENDPOINT: ${LANGCHAIN_ENDPOINT:-https://api.smith.langchain.com}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ../data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen(f'http://localhost:{os.environ.get(\"PORT\", \"8000\")}/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30

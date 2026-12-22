@@ -1,0 +1,17 @@
+BEGIN;
+CREATE TABLE regions (region_id text PRIMARY KEY, region_name text NOT NULL);
+CREATE TABLE projects (project_id text PRIMARY KEY, region_id text NOT NULL REFERENCES regions, project_name text NOT NULL);
+CREATE TABLE units (unit_id text PRIMARY KEY, project_id text NOT NULL REFERENCES projects, list_price_million numeric NOT NULL);
+CREATE TABLE bookings (booking_id text PRIMARY KEY, unit_id text NOT NULL REFERENCES units, quarter text NOT NULL, status text NOT NULL, booking_value_million numeric NOT NULL);
+CREATE TABLE payments (payment_id text PRIMARY KEY, booking_id text NOT NULL REFERENCES bookings, quarter text NOT NULL, amount_million numeric NOT NULL);
+COPY regions FROM '/seed/regions.csv' WITH (FORMAT csv, HEADER, ENCODING 'UTF8');
+COPY projects FROM '/seed/projects.csv' WITH (FORMAT csv, HEADER, ENCODING 'UTF8');
+COPY units FROM '/seed/units.csv' WITH (FORMAT csv, HEADER, ENCODING 'UTF8');
+COPY bookings FROM '/seed/bookings.csv' WITH (FORMAT csv, HEADER, ENCODING 'UTF8');
+COPY payments FROM '/seed/payments.csv' WITH (FORMAT csv, HEADER, ENCODING 'UTF8');
+CREATE ROLE dashboard_reader LOGIN PASSWORD 'local_reader';
+GRANT USAGE ON SCHEMA public TO dashboard_reader;
+GRANT SELECT ON regions, projects, units, bookings, payments TO dashboard_reader;
+ALTER ROLE dashboard_reader SET default_transaction_read_only = on;
+ANALYZE;
+COMMIT;

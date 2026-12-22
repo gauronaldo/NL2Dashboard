@@ -1,0 +1,4 @@
+include:
+  - docker/compose.postgres.yml
+  - docker/compose.backend.yml
+  - docker/compose.frontend.yml

@@ -1,0 +1,8 @@
+{
+  "duplicate_booking": {"description": "Một dòng booking B02 bị lặp", "operation": "duplicate_booking", "id": "B02"},
+  "cancelled_booking": {"description": "Booking B04 đã hủy; không được tính vào giá trị đặt mua", "operation": "baseline"},
+  "late_payment": {"description": "Booking B02 ở Q2 nhưng tiền về ở Q3", "operation": "baseline"},
+  "missing_region": {"description": "Project P2 mất region_id", "operation": "missing_region", "id": "P2"},
+  "schema_drift": {"description": "Cột amount_million đổi tên thành paid_amount", "operation": "schema_drift", "table": "payments"},
+  "empty_result": {"description": "Bộ lọc không có dữ liệu", "operation": "empty_result"}
+}

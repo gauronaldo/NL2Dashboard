@@ -1,0 +1,9 @@
+booking_id,unit_id,quarter,status,booking_value_million
+B01,U1,Q1,active,1200
+B02,U2,Q2,active,1500
+B03,U3,Q2,active,900
+B04,U4,Q3,cancelled,1100
+B05,U5,Q1,active,1800
+B06,U6,Q3,active,2000
+B07,U1,Q4,active,1250
+B08,U3,Q4,active,950

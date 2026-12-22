@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev, develop, itsuki]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: p149-self-hosted-postgres
+  cancel-in-progress: false
+
+jobs:
+  lint-and-test:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up cached Python environment
+        run: |
+          $reqHash = (Get-FileHash requirements.txt -Algorithm SHA256).Hash
+          $venvDir = Join-Path $env:USERPROFILE ".ci-cache\p149-venv"
+          $stampFile = Join-Path $venvDir ".req-hash"
+          if (-not (Test-Path "$venvDir\Scripts\python.exe") -or -not (Test-Path $stampFile) -or ((Get-Content $stampFile -Raw).Trim() -ne $reqHash)) {
+            if (Test-Path $venvDir) { Remove-Item -Recurse -Force $venvDir }
+            New-Item -ItemType Directory -Force -Path (Split-Path $venvDir) | Out-Null
+            py -3.12 -m venv $venvDir
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & "$venvDir\Scripts\pip.exe" install -r requirements.txt
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $reqHash | Out-File -FilePath $stampFile -Encoding utf8 -NoNewline
+          }
+          "$venvDir\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Start & seed PostgreSQL containers
+        run: |
+          docker compose -p nl2dashboard-ci -f docker-compose.yml up -d --wait postgres
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          docker compose -p nl2dashboard-source-qa -f docker-compose.test.yml up -d --wait
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/seed_real_estate_v2.py --demo-sample
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        env:
+          WAREHOUSE_PORT: "55434"
+          WAREHOUSE_ADMIN_DSN: postgresql://postgres:local_seed_admin@127.0.0.1:55434/dashboard
+
+      - name: Backend lint, tests & coverage
+        run: |
+          ruff check src/ tests/
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pytest tests/ -q --tb=short --cov=src --cov-branch --cov-fail-under=60 --junitxml=backend-junit.xml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [xml]$testResults = Get-Content backend-junit.xml
+          $skipped = @($testResults.SelectNodes('//testcase/skipped')).Count
+          if ($skipped -ne 0) { Write-Error "CI must not skip backend tests: $skipped skipped"; exit 1 }
+        env:
+          APP_ENV: test
+          OPENAI_API_KEY: test-key
+          TEST_SECOND_POSTGRES: "1"
+          TEST_ACCOUNT_POSTGRES: "1"
+          WAREHOUSE_DSN: postgresql://dashboard_reader:local_reader@127.0.0.1:55434/dashboard
+
+      - name: Offline evaluations
+        run: |
+          python eval/run_chart_eval.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python eval/run_dashboard_eval.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Test-Path eval/datasets/real_estate_v2_golden.jsonl) {
+            python eval/run_dashboard_eval.py --dataset eval/datasets/real_estate_v2_golden.jsonl
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+        env:
+          APP_ENV: test
+          WAREHOUSE_DSN: postgresql://dashboard_reader:local_reader@127.0.0.1:55434/dashboard
+
+      - name: Frontend checks & build
+        working-directory: frontend
+        run: |
+          npm ci --prefer-offline --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run lint
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run typecheck
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-junit
+          if-no-files-found: ignore
+          path: backend-junit.xml
+
+      - name: Cleanup PostgreSQL containers
+        if: always()
+        run: |
+          docker compose -p nl2dashboard-source-qa -f docker-compose.test.yml down -v
+          docker compose -p nl2dashboard-ci -f docker-compose.yml down -v
+        env:
+          WAREHOUSE_PORT: "55434"

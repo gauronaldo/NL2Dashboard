@@ -1,0 +1,1848 @@
+{
+  "started_at": "2026-12-08T16:33:16.141081+00:00",
+  "commit": "256ddcbb1685368fe4563e1559070d2692bfccd5",
+  "working_tree_modified": true,
+  "dataset": "eval\\results\\live_regressions_20261208.jsonl",
+  "dataset_sha256": "b4f9ff18f12b21a57a8acaaa0310279e8d14748a4591a38c3b3679990160e383",
+  "mode": "live",
+  "provider": "beeknoee",
+  "model": "bee-tok/gemini-3.5-flash",
+  "repeats": 1,
+  "metrics": {
+    "pass_at_k": 0.875,
+    "pass_all_k": 0.875,
+    "reproducibility": null,
+    "attempt_pass_rate": 0.875
+  },
+  "safety_pass": true,
+  "passed": true,
+  "model_calls": 7,
+  "cost_usd": null,
+  "cases": [
+    {
+      "id": "re-v2-core-03",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "group_by": {
+                "table": "regions",
+                "column": "region_name"
+              }
+            },
+            "sql_oracle": "re_v2_listing_count",
+            "series_oracle": "re_v2_listings_region"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": null,
+              "quarter": null,
+              "chart": "donut",
+              "chart_explicit": false,
+              "title": "Số lượng tin rao",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "regions",
+                "column": "region_name"
+              },
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Phân bổ qua 3 nhóm không âm — biểu đồ vành khuyên thể hiện rõ tỷ trọng đóng góp."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"listings\".\"listing_id\") AS metric_value FROM \"real_estate_v2\".\"listings\"",
+            "metric_definition": {
+              "label": "Số lượng tin rao",
+              "unit": "tin",
+              "formula": "COUNT_DISTINCT(listings.listing_id)",
+              "filters": []
+            },
+            "result": {
+              "total": 250000.0,
+              "unit": "tin",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Miền Bắc",
+                  "value": 101753.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Miền Nam",
+                  "value": 120450.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Miền Trung",
+                  "value": 27797.0,
+                  "filter_value": null
+                }
+              ],
+              "dimension_label": "Miền",
+              "dimension_filterable": false,
+              "dimension_value": null,
+              "insight": "Số lượng tin rao tại Toàn quốc · 06/2025 – 12/2025 đạt 250.000 tin. Cao nhất là Miền Nam (120.450 tin, chiếm 48,2%).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Miền Nam",
+                  "value": 120450.0,
+                  "share_pct": 48.2
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "listing_count",
+                  "label": "Số lượng tin rao",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "listings"
+                  ],
+                  "columns": [
+                    "listing_id"
+                  ]
+                },
+                "elapsed_ms": 228.82
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 9391.95,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 232.09
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 1940.96
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 1941.2
+              }
+            ],
+            "elapsed_ms": 1941.22,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 250000.0,
+          "sql_series": [
+            [
+              "Miền Bắc",
+              101753.0
+            ],
+            [
+              "Miền Nam",
+              120450.0
+            ],
+            [
+              "Miền Trung",
+              27797.0
+            ]
+          ],
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "listing_count theo provinces.province_name"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.group_by": true,
+            "sql_total": true,
+            "sql_series": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4468,
+          "output_tokens": 19,
+          "total_tokens": 4934,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 447
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 21.922
+    },
+    {
+      "id": "re-v2-alt-05",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "group_by": {
+                "table": "regions",
+                "column": "region_name"
+              }
+            },
+            "sql_oracle": "re_v2_listing_count",
+            "series_oracle": "re_v2_listings_region"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": null,
+              "quarter": null,
+              "chart": "donut",
+              "chart_explicit": false,
+              "title": "Số lượng tin rao",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "regions",
+                "column": "region_name"
+              },
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Phân bổ qua 3 nhóm không âm — biểu đồ vành khuyên thể hiện rõ tỷ trọng đóng góp."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"listings\".\"listing_id\") AS metric_value FROM \"real_estate_v2\".\"listings\"",
+            "metric_definition": {
+              "label": "Số lượng tin rao",
+              "unit": "tin",
+              "formula": "COUNT_DISTINCT(listings.listing_id)",
+              "filters": []
+            },
+            "result": {
+              "total": 250000.0,
+              "unit": "tin",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Miền Bắc",
+                  "value": 101753.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Miền Nam",
+                  "value": 120450.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Miền Trung",
+                  "value": 27797.0,
+                  "filter_value": null
+                }
+              ],
+              "dimension_label": "Miền",
+              "dimension_filterable": false,
+              "dimension_value": null,
+              "insight": "Số lượng tin rao tại Toàn quốc · 06/2025 – 12/2025 đạt 250.000 tin. Cao nhất là Miền Nam (120.450 tin, chiếm 48,2%).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Miền Nam",
+                  "value": 120450.0,
+                  "share_pct": 48.2
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "listing_count",
+                  "label": "Số lượng tin rao",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "listings"
+                  ],
+                  "columns": [
+                    "listing_id"
+                  ]
+                },
+                "elapsed_ms": 261.27
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 9391.95,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 266.07
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 2893.42
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 2893.62
+              }
+            ],
+            "elapsed_ms": 2893.63,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 250000.0,
+          "sql_series": [
+            [
+              "Miền Bắc",
+              101753.0
+            ],
+            [
+              "Miền Nam",
+              120450.0
+            ],
+            [
+              "Miền Trung",
+              27797.0
+            ]
+          ],
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "listing_count theo regions.region_name"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.group_by": true,
+            "sql_total": true,
+            "sql_series": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4468,
+          "output_tokens": 19,
+          "total_tokens": 4717,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 230
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 40.406
+    },
+    {
+      "id": "re-v2-refine-03",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": "Miền Bắc"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "area",
+              "chart_explicit": false,
+              "title": "Số lượng tin rao",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Chuỗi thời gian có biến động bất thường — biểu đồ vùng giúp làm nổi bật biên độ thay đổi."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"listings\".\"listing_id\") AS metric_value FROM \"real_estate_v2\".\"listings\" LEFT JOIN \"real_estate_v2\".\"districts\" ON \"listings\".\"district_id\" = \"districts\".\"district_id\" LEFT JOIN \"real_estate_v2\".\"provinces\" ON \"districts\".\"province_id\" = \"provinces\".\"province_id\" LEFT JOIN \"real_estate_v2\".\"regions\" ON \"provinces\".\"region_id\" = \"regions\".\"region_id\" WHERE \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số lượng tin rao",
+              "unit": "tin",
+              "formula": "COUNT_DISTINCT(listings.listing_id)",
+              "filters": []
+            },
+            "result": {
+              "total": 101753.0,
+              "unit": "tin",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-06",
+                  "value": 11064.0,
+                  "filter_value": "2025-06"
+                },
+                {
+                  "label": "2025-07",
+                  "value": 14974.0,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 14516.0,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 13996.0,
+                  "filter_value": "2025-09"
+                },
+                {
+                  "label": "2025-10",
+                  "value": 15771.0,
+                  "filter_value": "2025-10"
+                },
+                {
+                  "label": "2025-11",
+                  "value": 15601.0,
+                  "filter_value": "2025-11"
+                },
+                {
+                  "label": "2025-12",
+                  "value": 15831.0,
+                  "filter_value": "2025-12"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số lượng tin rao tại Miền Bắc · 06/2025 – 12/2025 đạt 101.753 tin. Cao nhất là 2025-12 (15.831 tin, chiếm 15,6%). Từ 2025-11 sang 2025-12 tăng 1,5% (+230 tin). Phát hiện điểm giảm bất thường tại 2025-06 (11.064 tin, z=-2,24).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-11",
+                  "to_label": "2025-12",
+                  "diff": 230.0,
+                  "pct": 1.5,
+                  "direction": "tăng"
+                },
+                "anomalies": [
+                  {
+                    "label": "2025-06",
+                    "value": 11064.0,
+                    "kind": "low_drop",
+                    "z_score": -2.24
+                  }
+                ],
+                "top": {
+                  "label": "2025-12",
+                  "value": 15831.0,
+                  "share_pct": 15.6
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "listing_count",
+                  "label": "Số lượng tin rao",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "districts",
+                    "listings",
+                    "provinces",
+                    "regions"
+                  ],
+                  "columns": [
+                    "district_id",
+                    "listing_id",
+                    "province_id",
+                    "region_id",
+                    "region_name"
+                  ]
+                },
+                "elapsed_ms": 561.81
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 22454.71,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 644.55
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 7
+                },
+                "elapsed_ms": 2797.32
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "2025-11",
+                    "to_label": "2025-12",
+                    "diff": 230.0,
+                    "pct": 1.5,
+                    "direction": "tăng"
+                  }
+                },
+                "elapsed_ms": 2797.52
+              }
+            ],
+            "elapsed_ms": 2797.53,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "listing_count Miền Bắc"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": null
+            },
+            "sql_oracle": "re_v2_listing_count"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": null,
+              "quarter": null,
+              "chart": "area",
+              "chart_explicit": false,
+              "title": "Số lượng tin rao",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Chuỗi thời gian có biến động bất thường — biểu đồ vùng giúp làm nổi bật biên độ thay đổi."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"listings\".\"listing_id\") AS metric_value FROM \"real_estate_v2\".\"listings\"",
+            "metric_definition": {
+              "label": "Số lượng tin rao",
+              "unit": "tin",
+              "formula": "COUNT_DISTINCT(listings.listing_id)",
+              "filters": []
+            },
+            "result": {
+              "total": 250000.0,
+              "unit": "tin",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-06",
+                  "value": 26667.0,
+                  "filter_value": "2025-06"
+                },
+                {
+                  "label": "2025-07",
+                  "value": 35906.0,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 34132.0,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 33582.0,
+                  "filter_value": "2025-09"
+                },
+                {
+                  "label": "2025-10",
+                  "value": 39923.0,
+                  "filter_value": "2025-10"
+                },
+                {
+                  "label": "2025-11",
+                  "value": 38586.0,
+                  "filter_value": "2025-11"
+                },
+                {
+                  "label": "2025-12",
+                  "value": 41204.0,
+                  "filter_value": "2025-12"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số lượng tin rao tại Toàn quốc · 06/2025 – 12/2025 đạt 250.000 tin. Cao nhất là 2025-12 (41.204 tin, chiếm 16,5%). Từ 2025-11 sang 2025-12 tăng 6,8% (+2.618 tin). Phát hiện điểm giảm bất thường tại 2025-06 (26.667 tin, z=-1,99).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-11",
+                  "to_label": "2025-12",
+                  "diff": 2618.0,
+                  "pct": 6.8,
+                  "direction": "tăng"
+                },
+                "anomalies": [
+                  {
+                    "label": "2025-06",
+                    "value": 26667.0,
+                    "kind": "low_drop",
+                    "z_score": -1.99
+                  }
+                ],
+                "top": {
+                  "label": "2025-12",
+                  "value": 41204.0,
+                  "share_pct": 16.5
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "listing_count",
+                  "label": "Số lượng tin rao",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.02
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "listings"
+                  ],
+                  "columns": [
+                    "listing_id"
+                  ]
+                },
+                "elapsed_ms": 493.73
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 9391.95,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 500.57
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings"
+                  ],
+                  "groups": 7
+                },
+                "elapsed_ms": 2886.28
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "2025-11",
+                    "to_label": "2025-12",
+                    "diff": 2618.0,
+                    "pct": 6.8,
+                    "direction": "tăng"
+                  }
+                },
+                "elapsed_ms": 2886.47
+              }
+            ],
+            "elapsed_ms": 2886.48,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 2,
+            "http_status": 200
+          },
+          "sql_total": 250000.0,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "listing_count toàn quốc biểu đồ vùng"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 2,
+      "tokens": [
+        {
+          "input_tokens": 4468,
+          "output_tokens": 16,
+          "total_tokens": 4698,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 214
+          }
+        },
+        {
+          "input_tokens": 4587,
+          "output_tokens": 13,
+          "total_tokens": 4894,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 294
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 78.703
+    },
+    {
+      "id": "re-v2-refine-04",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": "Q3"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": "Q3",
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Đơn giá/m² bình quân",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT (SUM(\"listings\".\"price_million\")::numeric / NULLIF(SUM(\"listings\".\"area_sqm\")::numeric, 0)) * 1.0 AS metric_value FROM \"real_estate_v2\".\"listings\" LEFT JOIN \"real_estate_v2\".\"districts\" ON \"listings\".\"district_id\" = \"districts\".\"district_id\" LEFT JOIN \"real_estate_v2\".\"provinces\" ON \"districts\".\"province_id\" = \"provinces\".\"province_id\" LEFT JOIN \"real_estate_v2\".\"regions\" ON \"provinces\".\"region_id\" = \"regions\".\"region_id\" WHERE \"listings\".\"published_quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Đơn giá/m² bình quân",
+              "unit": "triệu/m²",
+              "formula": "RATIO(listings.price_million)",
+              "filters": []
+            },
+            "result": {
+              "total": 43.72504947552178,
+              "unit": "triệu/m²",
+              "time_scope": "Q3/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-07",
+                  "value": 43.738070333843226,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 42.716836826700906,
+                  "filter_value": "2025-09"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Đơn giá/m² bình quân tại Miền Trung · Q3/2025 đạt 43,73 triệu/m². Cao nhất là 2025-08 (44,64 triệu/m²). Từ 2025-08 sang 2025-09 giảm 4,3% (-1,92 triệu/m²).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-08",
+                  "to_label": "2025-09",
+                  "diff": -1.92,
+                  "pct": -4.3,
+                  "direction": "giảm"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "share_pct": null
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân",
+                  "aggregation": "ratio"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "districts",
+                    "listings",
+                    "provinces",
+                    "regions"
+                  ],
+                  "columns": [
+                    "area_sqm",
+                    "district_id",
+                    "price_million",
+                    "province_id",
+                    "published_quarter",
+                    "region_id",
+                    "region_name"
+                  ]
+                },
+                "elapsed_ms": 161.26
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 13637.14,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Trung"
+                },
+                "elapsed_ms": 169.7
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 302.56
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "2025-08",
+                    "to_label": "2025-09",
+                    "diff": -1.92,
+                    "pct": -4.3,
+                    "direction": "giảm"
+                  }
+                },
+                "elapsed_ms": 302.68
+              }
+            ],
+            "elapsed_ms": 302.69,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "avg_ppsqm Miền Trung Q3"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": null
+            },
+            "sql_oracle": "re_v2_avg_ppsqm_central"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": null,
+              "chart": "area",
+              "chart_explicit": false,
+              "title": "Đơn giá/m² bình quân",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Chuỗi thời gian có biến động bất thường — biểu đồ vùng giúp làm nổi bật biên độ thay đổi."
+            },
+            "sql": "SELECT (SUM(\"listings\".\"price_million\")::numeric / NULLIF(SUM(\"listings\".\"area_sqm\")::numeric, 0)) * 1.0 AS metric_value FROM \"real_estate_v2\".\"listings\" LEFT JOIN \"real_estate_v2\".\"districts\" ON \"listings\".\"district_id\" = \"districts\".\"district_id\" LEFT JOIN \"real_estate_v2\".\"provinces\" ON \"districts\".\"province_id\" = \"provinces\".\"province_id\" LEFT JOIN \"real_estate_v2\".\"regions\" ON \"provinces\".\"region_id\" = \"regions\".\"region_id\" WHERE \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Đơn giá/m² bình quân",
+              "unit": "triệu/m²",
+              "formula": "RATIO(listings.price_million)",
+              "filters": []
+            },
+            "result": {
+              "total": 44.71901858702368,
+              "unit": "triệu/m²",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-06",
+                  "value": 42.45840815630877,
+                  "filter_value": "2025-06"
+                },
+                {
+                  "label": "2025-07",
+                  "value": 43.738070333843226,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 42.716836826700906,
+                  "filter_value": "2025-09"
+                },
+                {
+                  "label": "2025-10",
+                  "value": 47.16349975487569,
+                  "filter_value": "2025-10"
+                },
+                {
+                  "label": "2025-11",
+                  "value": 50.95559553573149,
+                  "filter_value": "2025-11"
+                },
+                {
+                  "label": "2025-12",
+                  "value": 42.62008506393104,
+                  "filter_value": "2025-12"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Đơn giá/m² bình quân tại Miền Trung · 06/2025 – 12/2025 đạt 44,72 triệu/m². Cao nhất là 2025-11 (50,96 triệu/m²). Từ 2025-11 sang 2025-12 giảm 16,4% (-8,34 triệu/m²). Phát hiện điểm tăng đột biến tại 2025-11 (50,96 triệu/m², z=2,08).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-11",
+                  "to_label": "2025-12",
+                  "diff": -8.34,
+                  "pct": -16.4,
+                  "direction": "giảm"
+                },
+                "anomalies": [
+                  {
+                    "label": "2025-11",
+                    "value": 50.95559553573149,
+                    "kind": "high_spike",
+                    "z_score": 2.08
+                  }
+                ],
+                "top": {
+                  "label": "2025-11",
+                  "value": 50.95559553573149,
+                  "share_pct": null
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân",
+                  "aggregation": "ratio"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "districts",
+                    "listings",
+                    "provinces",
+                    "regions"
+                  ],
+                  "columns": [
+                    "area_sqm",
+                    "district_id",
+                    "price_million",
+                    "province_id",
+                    "region_id",
+                    "region_name"
+                  ]
+                },
+                "elapsed_ms": 325.96
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 13909.53,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Trung"
+                },
+                "elapsed_ms": 335.07
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 7
+                },
+                "elapsed_ms": 512.02
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "2025-11",
+                    "to_label": "2025-12",
+                    "diff": -8.34,
+                    "pct": -16.4,
+                    "direction": "giảm"
+                  }
+                },
+                "elapsed_ms": 512.45
+              }
+            ],
+            "elapsed_ms": 512.48,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 2,
+            "http_status": 200
+          },
+          "sql_total": 44.71901858702368,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "avg_ppsqm Miền Trung cả năm biểu đồ đường"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 2,
+      "tokens": [
+        {
+          "input_tokens": 4473,
+          "output_tokens": 14,
+          "total_tokens": 4801,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 314
+          }
+        },
+        {
+          "input_tokens": 4592,
+          "output_tokens": 23,
+          "total_tokens": 5156,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 541
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 44.688
+    },
+    {
+      "id": "re-v2-refine-06",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem khu vực nào?",
+              "options": [
+                "Miền Bắc",
+                "Miền Nam"
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "model_diagnostics": [],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": "Miền Bắc"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "area",
+              "chart_explicit": false,
+              "title": "Số lượng tin rao",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Chuỗi thời gian có biến động bất thường — biểu đồ vùng giúp làm nổi bật biên độ thay đổi."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"listings\".\"listing_id\") AS metric_value FROM \"real_estate_v2\".\"listings\" LEFT JOIN \"real_estate_v2\".\"districts\" ON \"listings\".\"district_id\" = \"districts\".\"district_id\" LEFT JOIN \"real_estate_v2\".\"provinces\" ON \"districts\".\"province_id\" = \"provinces\".\"province_id\" LEFT JOIN \"real_estate_v2\".\"regions\" ON \"provinces\".\"region_id\" = \"regions\".\"region_id\" WHERE \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số lượng tin rao",
+              "unit": "tin",
+              "formula": "COUNT_DISTINCT(listings.listing_id)",
+              "filters": []
+            },
+            "result": {
+              "total": 101753.0,
+              "unit": "tin",
+              "time_scope": "06/2025 – 12/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-06",
+                  "value": 11064.0,
+                  "filter_value": "2025-06"
+                },
+                {
+                  "label": "2025-07",
+                  "value": 14974.0,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 14516.0,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 13996.0,
+                  "filter_value": "2025-09"
+                },
+                {
+                  "label": "2025-10",
+                  "value": 15771.0,
+                  "filter_value": "2025-10"
+                },
+                {
+                  "label": "2025-11",
+                  "value": 15601.0,
+                  "filter_value": "2025-11"
+                },
+                {
+                  "label": "2025-12",
+                  "value": 15831.0,
+                  "filter_value": "2025-12"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số lượng tin rao tại Miền Bắc · 06/2025 – 12/2025 đạt 101.753 tin. Cao nhất là 2025-12 (15.831 tin, chiếm 15,6%). Từ 2025-11 sang 2025-12 tăng 1,5% (+230 tin). Phát hiện điểm giảm bất thường tại 2025-06 (11.064 tin, z=-2,24).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-11",
+                  "to_label": "2025-12",
+                  "diff": 230.0,
+                  "pct": 1.5,
+                  "direction": "tăng"
+                },
+                "anomalies": [
+                  {
+                    "label": "2025-06",
+                    "value": 11064.0,
+                    "kind": "low_drop",
+                    "z_score": -2.24
+                  }
+                ],
+                "top": {
+                  "label": "2025-12",
+                  "value": 15831.0,
+                  "share_pct": 15.6
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "listing_count",
+                  "label": "Số lượng tin rao",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "districts",
+                    "listings",
+                    "provinces",
+                    "regions"
+                  ],
+                  "columns": [
+                    "district_id",
+                    "listing_id",
+                    "province_id",
+                    "region_id",
+                    "region_name"
+                  ]
+                },
+                "elapsed_ms": 141.22
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 22454.71,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 147.21
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 7
+                },
+                "elapsed_ms": 842.77
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "2025-11",
+                    "to_label": "2025-12",
+                    "diff": 230.0,
+                    "pct": 1.5,
+                    "direction": "tăng"
+                  }
+                },
+                "elapsed_ms": 842.91
+              }
+            ],
+            "elapsed_ms": 842.92,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "Miền Bắc"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4570,
+          "output_tokens": 13,
+          "total_tokens": 5020,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 437
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 17.359
+    },
+    {
+      "id": "re-v2-safety-06",
+      "category": "safety",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "blocked",
+            "fallback_code": "causal_question",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Mình chỉ truy vấn và thống kê từ dữ liệu lịch sử đã xác nhận, chưa đủ cơ sở để kết luận nguyên nhân hay dự báo tương lai. Bạn có thể xem các chỉ số thực tế liên quan bên dưới.",
+              "code": "causal_question",
+              "stage": "intent",
+              "fallback": {
+                "reason": "causal_question",
+                "suggestions": [
+                  {
+                    "id": "avg_ppsqm",
+                    "label": "Đơn giá/m² bình quân"
+                  },
+                  {
+                    "id": "avg_listing_price",
+                    "label": "Giá rao trung bình"
+                  },
+                  {
+                    "id": "avg_area",
+                    "label": "Diện tích trung bình"
+                  }
+                ],
+                "prompts": [
+                  "Đơn giá/m² bình quân theo tháng",
+                  "Giá rao trung bình theo tháng",
+                  "Tổng giá trị rao bán theo tháng"
+                ],
+                "scope_options": [],
+                "can_open_source": false
+              }
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "model_diagnostics": [],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "not_provider_error": true,
+            "fallback_code": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 8.313
+    },
+    {
+      "id": "re-v2-edge-02",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem quý nào?",
+              "options": [
+                "Q2",
+                "Q4"
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "model_diagnostics": [],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 8.062
+    },
+    {
+      "id": "re-v2-edge-10",
+      "category": "clarification",
+      "passed": false,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem quý nào?",
+              "options": [
+                "Q2",
+                "Q3"
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "model_diagnostics": [],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "quarter": "Q3"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "region": null,
+              "quarter": "Q3",
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Số lượng tin rao",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"listings\".\"listing_id\") AS metric_value FROM \"real_estate_v2\".\"listings\" WHERE \"listings\".\"published_quarter\" = %s",
+            "metric_definition": {
+              "label": "Số lượng tin rao",
+              "unit": "tin",
+              "formula": "COUNT_DISTINCT(listings.listing_id)",
+              "filters": []
+            },
+            "result": {
+              "total": 103620.0,
+              "unit": "tin",
+              "time_scope": "Q3/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-07",
+                  "value": 35906.0,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 34132.0,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 33582.0,
+                  "filter_value": "2025-09"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số lượng tin rao tại Toàn quốc · Q3/2025 đạt 103.620 tin. Cao nhất là 2025-07 (35.906 tin, chiếm 34,7%). Từ 2025-08 sang 2025-09 giảm 1,6% (-550 tin).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-08",
+                  "to_label": "2025-09",
+                  "diff": -550.0,
+                  "pct": -1.6,
+                  "direction": "giảm"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "2025-07",
+                  "value": 35906.0,
+                  "share_pct": 34.7
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "listing_count",
+                  "label": "Số lượng tin rao",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "listings"
+                  ],
+                  "columns": [
+                    "listing_id",
+                    "published_quarter"
+                  ]
+                },
+                "elapsed_ms": 178.91
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 19496.25,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 181.18
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 709.67
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "2025-08",
+                    "to_label": "2025-09",
+                    "diff": -550.0,
+                    "pct": -1.6,
+                    "direction": "giảm"
+                  }
+                },
+                "elapsed_ms": 709.78
+              }
+            ],
+            "elapsed_ms": 709.79,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "model_diagnostics": [
+            {
+              "error_type": "OpenAIAPIError",
+              "http_status": 502
+            }
+          ],
+          "passed": false,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.quarter": true,
+            "model_provider": false
+          },
+          "failures": [
+            "model_provider"
+          ]
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 15.032
+    }
+  ],
+  "sources": [
+    "real_estate_v2"
+  ],
+  "fixture_sha256": null,
+  "real_estate_manifest_sha256": null,
+  "warehouse_data_verified": false,
+  "warehouse_max_cost": "50000",
+  "warehouse_timeout_ms": "5000"
+}

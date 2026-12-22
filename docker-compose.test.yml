@@ -1,0 +1,15 @@
+services:
+  postgres-qa:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: qa_sales
+      POSTGRES_PASSWORD: qa_admin_only
+    ports:
+      - "127.0.0.1:${QA_POSTGRES_PORT:-55433}:5432"
+    volumes:
+      - ./docker/postgres/qa_seed.sql:/docker-entrypoint-initdb.d/01-qa.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d qa_sales"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

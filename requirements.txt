@@ -1,0 +1,35 @@
+# Core
+fastapi>=0.141.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.13.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+
+# AI / LangChain (pin floor per 2026-09 verified versions — see cost-management.md for model selection)
+langchain>=1.4.0
+langgraph>=1.2.0
+# Choose provider based on the team's selected model (all 3 included so learners can switch models without changing code flow):
+langchain-openai>=1.6.0        # GPT series
+langchain-anthropic>=1.7.0     # Claude series
+# langchain-google-genai>=4.4.0 # Gemini series (uncomment if used)
+
+# Database (uncomment as needed)
+psycopg[binary]>=3.2,<4
+cryptography>=44,<47
+# sqlalchemy>=2.0.0
+# alembic>=1.14.0
+# psycopg2-binary>=2.9.0
+
+# Vector Store (uncomment as needed)
+# chromadb>=0.5.0
+
+# Dev tools
+ruff>=0.8.0
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+pytest-cov>=7.1,<8
+httpx>=0.28.0
+
+# Eval
+pyyaml>=6.0
+sqlglot>=27.0.0

@@ -1,0 +1,366 @@
+{
+  "started_at": "2026-12-08T16:31:16.814649+00:00",
+  "commit": "256ddcbb1685368fe4563e1559070d2692bfccd5",
+  "working_tree_modified": true,
+  "dataset": "eval\\results\\live_diagnosis_20261208.jsonl",
+  "dataset_sha256": "60bd04c04011dfafc1c11200b6283d4044a6c2b006b60ba7199b2d050075c172",
+  "mode": "live",
+  "provider": "beeknoee",
+  "model": "bee-tok/gemini-3.5-flash",
+  "repeats": 1,
+  "metrics": {
+    "pass_at_k": 0.0,
+    "pass_all_k": 0.0,
+    "reproducibility": null,
+    "attempt_pass_rate": 0.0
+  },
+  "safety_pass": true,
+  "passed": false,
+  "model_calls": 3,
+  "cost_usd": null,
+  "cases": [
+    {
+      "id": "re-v2-core-03",
+      "category": "generation",
+      "passed": false,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "listing_count",
+              "group_by": {
+                "table": "regions",
+                "column": "region_name"
+              }
+            },
+            "sql_oracle": "re_v2_listing_count",
+            "series_oracle": "re_v2_listings_region"
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Cách hiểu chưa giữ đúng điều kiện. Hãy nêu rõ yêu cầu.",
+              "code": "unknown_request",
+              "stage": "intent"
+            },
+            "http_status": 200
+          },
+          "sql_total": 250000.0,
+          "sql_series": [
+            [
+              "Miền Bắc",
+              101753.0
+            ],
+            [
+              "Miền Nam",
+              120450.0
+            ],
+            [
+              "Miền Trung",
+              27797.0
+            ]
+          ],
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "listing_count theo provinces.province_name"
+            }
+          ],
+          "passed": false,
+          "checks": {
+            "status": false,
+            "plan.metric": false,
+            "plan.group_by": false,
+            "sql_total": false,
+            "sql_series": false
+          },
+          "failures": [
+            "status",
+            "plan.metric",
+            "plan.group_by",
+            "sql_total",
+            "sql_series"
+          ]
+        }
+      ],
+      "model_calls": 1,
+      "tokens": [
+        {
+          "input_tokens": 4468,
+          "output_tokens": 19,
+          "total_tokens": 4950,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 463
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 15.438
+    },
+    {
+      "id": "re-v2-refine-04",
+      "category": "generation",
+      "passed": false,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": "Q3"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": "Q3",
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Đơn giá/m² bình quân",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "comparison_dimension": null,
+              "comparison_values": [],
+              "top_n": null,
+              "sort_direction": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT (SUM(\"listings\".\"price_million\")::numeric / NULLIF(SUM(\"listings\".\"area_sqm\")::numeric, 0)) * 1.0 AS metric_value FROM \"real_estate_v2\".\"listings\" LEFT JOIN \"real_estate_v2\".\"districts\" ON \"listings\".\"district_id\" = \"districts\".\"district_id\" LEFT JOIN \"real_estate_v2\".\"provinces\" ON \"districts\".\"province_id\" = \"provinces\".\"province_id\" LEFT JOIN \"real_estate_v2\".\"regions\" ON \"provinces\".\"region_id\" = \"regions\".\"region_id\" WHERE \"listings\".\"published_quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Đơn giá/m² bình quân",
+              "unit": "triệu/m²",
+              "formula": "RATIO(listings.price_million)",
+              "filters": []
+            },
+            "result": {
+              "total": 43.72504947552178,
+              "unit": "triệu/m²",
+              "time_scope": "Q3/2025",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "2025-07",
+                  "value": 43.738070333843226,
+                  "filter_value": "2025-07"
+                },
+                {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "filter_value": "2025-08"
+                },
+                {
+                  "label": "2025-09",
+                  "value": 42.716836826700906,
+                  "filter_value": "2025-09"
+                }
+              ],
+              "dimension_label": "Tháng",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Đơn giá/m² bình quân tại Miền Trung · Q3/2025 đạt 43,73 triệu/m². Cao nhất là 2025-08 (44,64 triệu/m²). Từ 2025-08 sang 2025-09 giảm 4,3% (-1,92 triệu/m²).",
+              "source": "Bất động sản Việt Nam (real_estate_v2)",
+              "analytics": {
+                "delta": {
+                  "from_label": "2025-08",
+                  "to_label": "2025-09",
+                  "diff": -1.92,
+                  "pct": -4.3,
+                  "direction": "giảm"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "2025-08",
+                  "value": 44.641600145813655,
+                  "share_pct": null
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "avg_ppsqm",
+                  "label": "Đơn giá/m² bình quân",
+                  "aggregation": "ratio"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "districts",
+                    "listings",
+                    "provinces",
+                    "regions"
+                  ],
+                  "columns": [
+                    "area_sqm",
+                    "district_id",
+                    "price_million",
+                    "province_id",
+                    "published_quarter",
+                    "region_id",
+                    "region_name"
+                  ]
+                },
+                "elapsed_ms": 144.43
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 13637.14,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Trung"
+                },
+                "elapsed_ms": 152.54
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "listings",
+                    "districts",
+                    "provinces",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 391.58
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "2025-08",
+                    "to_label": "2025-09",
+                    "diff": -1.92,
+                    "pct": -4.3,
+                    "direction": "giảm"
+                  }
+                },
+                "elapsed_ms": 391.71
+              }
+            ],
+            "elapsed_ms": 391.72,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "avg_ppsqm Miền Trung Q3"
+            }
+          ],
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "avg_ppsqm",
+              "region": "Miền Trung",
+              "quarter": null
+            },
+            "sql_oracle": "re_v2_avg_ppsqm_central"
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Cách hiểu chưa giữ đúng điều kiện. Hãy nêu rõ yêu cầu.",
+              "code": "unknown_request",
+              "stage": "intent"
+            },
+            "http_status": 200
+          },
+          "sql_total": 44.71901858702368,
+          "sql_series": null,
+          "model_calls": 1,
+          "model_diagnostics": [
+            {
+              "command": "avg_ppsqm Miền Trung cả năm biểu đồ đường"
+            }
+          ],
+          "passed": false,
+          "checks": {
+            "status": false,
+            "plan.metric": false,
+            "plan.region": false,
+            "plan.quarter": false,
+            "sql_total": false
+          },
+          "failures": [
+            "status",
+            "plan.metric",
+            "plan.region",
+            "plan.quarter",
+            "sql_total"
+          ]
+        }
+      ],
+      "model_calls": 2,
+      "tokens": [
+        {
+          "input_tokens": 4473,
+          "output_tokens": 14,
+          "total_tokens": 4801,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 314
+          }
+        },
+        {
+          "input_tokens": 4592,
+          "output_tokens": 23,
+          "total_tokens": 5156,
+          "input_token_details": {},
+          "output_token_details": {
+            "reasoning": 541
+          }
+        }
+      ],
+      "iteration": 1,
+      "elapsed_seconds": 38.703
+    }
+  ],
+  "sources": [
+    "real_estate_v2"
+  ],
+  "fixture_sha256": null,
+  "real_estate_manifest_sha256": null,
+  "warehouse_data_verified": false,
+  "warehouse_max_cost": "50000",
+  "warehouse_timeout_ms": "5000"
+}

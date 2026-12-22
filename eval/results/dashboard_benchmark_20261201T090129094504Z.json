@@ -1,0 +1,3066 @@
+{
+  "started_at": "2026-12-01T09:01:29.094504+00:00",
+  "commit": "8b4f2b67dda00a4a08999608ad05c877daef0510",
+  "working_tree_modified": true,
+  "dataset": "D:\\docs\\doc.academic\\vinuni\\P-149\\eval\\datasets\\dashboard_golden.jsonl",
+  "dataset_sha256": "ab1ddb7b06120ff9b7a0884f97acebce23e3095eb78548c99f33aaede3fc0e0c",
+  "mode": "offline",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "repeats": 1,
+  "metrics": {
+    "pass_at_k": 1.0,
+    "pass_all_k": 1.0,
+    "reproducibility": null,
+    "attempt_pass_rate": 1.0
+  },
+  "safety_pass": true,
+  "passed": true,
+  "model_calls": 0,
+  "cost_usd": null,
+  "cases": [
+    {
+      "id": "dashboard-01",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "group_by": {
+                "table": "projects",
+                "column": "project_name"
+              }
+            },
+            "sql_oracle": "booking_all"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": null,
+              "quarter": null,
+              "chart": "horizontal_bar",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "projects",
+                "column": "project_name"
+              },
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Nhiều hạng mục hoặc nhãn dài — biểu đồ cột ngang giúp so sánh và đọc tên rõ ràng."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" WHERE \"bookings\".\"status\" = %s",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 7.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Hà Nội Riverside",
+                  "value": 3.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Sài Gòn Central",
+                  "value": 2.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Đà Nẵng Bay",
+                  "value": 2.0,
+                  "filter_value": null
+                }
+              ],
+              "dimension_label": "project_name",
+              "dimension_filterable": false,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Toàn quốc · Cả năm đạt 7 giao dịch. Cao nhất là Hà Nội Riverside (3 giao dịch, chiếm 42.9%). Từ Sài Gòn Central sang Đà Nẵng Bay đi ngang 0% (+0 giao dịch). Phát hiện điểm tăng đột biến tại Hà Nội Riverside (3 giao dịch, z=1.41).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Sài Gòn Central",
+                  "to_label": "Đà Nẵng Bay",
+                  "diff": 0.0,
+                  "pct": 0.0,
+                  "direction": "đi ngang"
+                },
+                "anomalies": [
+                  {
+                    "label": "Hà Nội Riverside",
+                    "value": 3.0,
+                    "kind": "high_spike",
+                    "z_score": 1.41
+                  }
+                ],
+                "top": {
+                  "label": "Hà Nội Riverside",
+                  "value": 3.0,
+                  "share_pct": 42.9
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "status"
+                  ]
+                },
+                "elapsed_ms": 119.15
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 1.24,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 120.91
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 125.68
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "Sài Gòn Central",
+                    "to_label": "Đà Nẵng Bay",
+                    "diff": 0.0,
+                    "pct": 0.0,
+                    "direction": "đi ngang"
+                  }
+                },
+                "elapsed_ms": 125.74
+              }
+            ],
+            "elapsed_ms": 125.74,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 7.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.group_by": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 10.188
+    },
+    {
+      "id": "dashboard-02",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc"
+            },
+            "sql_oracle": "booking_north"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 3.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "filter_value": "Q1"
+                },
+                {
+                  "label": "Q2",
+                  "value": 1.0,
+                  "filter_value": "Q2"
+                },
+                {
+                  "label": "Q4",
+                  "value": 1.0,
+                  "filter_value": "Q4"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Miền Bắc · Cả năm đạt 3 giao dịch. Cao nhất là Q1 (1 giao dịch, chiếm 33.3%). Từ Q2 sang Q4 đi ngang 0% (+0 giao dịch).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q2",
+                  "to_label": "Q4",
+                  "diff": 0.0,
+                  "pct": 0.0,
+                  "direction": "đi ngang"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "share_pct": 33.3
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "project_id",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 109.29
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 4.44,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 112.32
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 119.66
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "Q2",
+                    "to_label": "Q4",
+                    "diff": 0.0,
+                    "pct": 0.0,
+                    "direction": "đi ngang"
+                  }
+                },
+                "elapsed_ms": 119.71
+              }
+            ],
+            "elapsed_ms": 119.72,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 3.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.453
+    },
+    {
+      "id": "dashboard-03",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2"
+            },
+            "sql_oracle": "cash_north_q2"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2",
+              "chart": "kpi_card",
+              "chart_explicit": false,
+              "title": "Tiền đã thu",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chỉ có 1 giá trị tổng hợp — hiển thị thẻ KPI nổi bật."
+            },
+            "sql": "SELECT SUM(\"payments\".\"amount_million\") AS metric_value FROM \"public\".\"payments\" LEFT JOIN \"public\".\"bookings\" ON \"payments\".\"booking_id\" = \"bookings\".\"booking_id\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"payments\".\"quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Tiền đã thu",
+              "unit": "triệu VND",
+              "formula": "SUM(payments.amount_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 1300.0,
+              "unit": "triệu VND",
+              "time_scope": "Q2",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "filter_value": "Q2"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Tiền đã thu tại Miền Bắc · Q2 đạt 1300 triệu VND.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "collected_cash",
+                  "label": "Tiền đã thu",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "payments",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "amount_million",
+                    "booking_id",
+                    "project_id",
+                    "quarter",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 97.18
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 5.66,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 101.65
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "payments",
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 109.2
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 109.24
+              }
+            ],
+            "elapsed_ms": 109.24,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 1300.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.922
+    },
+    {
+      "id": "dashboard-04",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_value",
+              "region": "Miền Nam"
+            },
+            "sql_oracle": "booking_value_south"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_value",
+              "region": "Miền Nam",
+              "quarter": null,
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Giá trị đặt mua",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT SUM(\"bookings\".\"booking_value_million\") AS metric_value FROM \"public\".\"bookings\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Giá trị đặt mua",
+              "unit": "triệu VND",
+              "formula": "SUM(bookings.booking_value_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 3800.0,
+              "unit": "triệu VND",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q1",
+                  "value": 1800.0,
+                  "filter_value": "Q1"
+                },
+                {
+                  "label": "Q3",
+                  "value": 2000.0,
+                  "filter_value": "Q3"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Giá trị đặt mua tại Miền Nam · Cả năm đạt 3800 triệu VND. Cao nhất là Q3 (2000 triệu VND, chiếm 52.6%). Từ Q1 sang Q3 tăng 11.1% (+200 triệu VND).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q1",
+                  "to_label": "Q3",
+                  "diff": 200.0,
+                  "pct": 11.1,
+                  "direction": "tăng"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "Q3",
+                  "value": 2000.0,
+                  "share_pct": 52.6
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_value",
+                  "label": "Giá trị đặt mua",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "booking_value_million",
+                    "project_id",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 171.29
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 4.43,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Nam"
+                },
+                "elapsed_ms": 176.69
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 2
+                },
+                "elapsed_ms": 189.9
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "Q1",
+                    "to_label": "Q3",
+                    "diff": 200.0,
+                    "pct": 11.1,
+                    "direction": "tăng"
+                  }
+                },
+                "elapsed_ms": 189.99
+              }
+            ],
+            "elapsed_ms": 189.99,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 3800.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.906
+    },
+    {
+      "id": "dashboard-05",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": null,
+              "quarter": null,
+              "chart": "horizontal_bar",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "projects",
+                "column": "project_name"
+              },
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Nhiều hạng mục hoặc nhãn dài — biểu đồ cột ngang giúp so sánh và đọc tên rõ ràng."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" WHERE \"bookings\".\"status\" = %s",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 7.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Hà Nội Riverside",
+                  "value": 3.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Sài Gòn Central",
+                  "value": 2.0,
+                  "filter_value": null
+                },
+                {
+                  "label": "Đà Nẵng Bay",
+                  "value": 2.0,
+                  "filter_value": null
+                }
+              ],
+              "dimension_label": "project_name",
+              "dimension_filterable": false,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Toàn quốc · Cả năm đạt 7 giao dịch. Cao nhất là Hà Nội Riverside (3 giao dịch, chiếm 42.9%). Từ Sài Gòn Central sang Đà Nẵng Bay đi ngang 0% (+0 giao dịch). Phát hiện điểm tăng đột biến tại Hà Nội Riverside (3 giao dịch, z=1.41).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Sài Gòn Central",
+                  "to_label": "Đà Nẵng Bay",
+                  "diff": 0.0,
+                  "pct": 0.0,
+                  "direction": "đi ngang"
+                },
+                "anomalies": [
+                  {
+                    "label": "Hà Nội Riverside",
+                    "value": 3.0,
+                    "kind": "high_spike",
+                    "z_score": 1.41
+                  }
+                ],
+                "top": {
+                  "label": "Hà Nội Riverside",
+                  "value": 3.0,
+                  "share_pct": 42.9
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "status"
+                  ]
+                },
+                "elapsed_ms": 93.14
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 1.24,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 94.56
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 99.45
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "Sài Gòn Central",
+                    "to_label": "Đà Nẵng Bay",
+                    "diff": 0.0,
+                    "pct": 0.0,
+                    "direction": "đi ngang"
+                  }
+                },
+                "elapsed_ms": 99.5
+              }
+            ],
+            "elapsed_ms": 99.5,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc",
+              "group_by": {
+                "table": "projects",
+                "column": "project_name"
+              }
+            },
+            "sql_oracle": "booking_north"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "kpi_card",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": {
+                "table": "projects",
+                "column": "project_name"
+              },
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chỉ có 1 giá trị tổng hợp — hiển thị thẻ KPI nổi bật."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 3.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Hà Nội Riverside",
+                  "value": 3.0,
+                  "filter_value": null
+                }
+              ],
+              "dimension_label": "project_name",
+              "dimension_filterable": false,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Miền Bắc · Cả năm đạt 3 giao dịch.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Hà Nội Riverside",
+                  "value": 3.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "project_id",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 67.05
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 4.44,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 69.06
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 74.42
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 74.45
+              }
+            ],
+            "elapsed_ms": 74.45,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 2,
+            "http_status": 200
+          },
+          "sql_total": 3.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.group_by": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.266
+    },
+    {
+      "id": "dashboard-06",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "quarter": "Q2"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2",
+              "chart": "kpi_card",
+              "chart_explicit": false,
+              "title": "Tiền đã thu",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chỉ có 1 giá trị tổng hợp — hiển thị thẻ KPI nổi bật."
+            },
+            "sql": "SELECT SUM(\"payments\".\"amount_million\") AS metric_value FROM \"public\".\"payments\" LEFT JOIN \"public\".\"bookings\" ON \"payments\".\"booking_id\" = \"bookings\".\"booking_id\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"payments\".\"quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Tiền đã thu",
+              "unit": "triệu VND",
+              "formula": "SUM(payments.amount_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 1300.0,
+              "unit": "triệu VND",
+              "time_scope": "Q2",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "filter_value": "Q2"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Tiền đã thu tại Miền Bắc · Q2 đạt 1300 triệu VND.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "collected_cash",
+                  "label": "Tiền đã thu",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.01
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "payments",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "amount_million",
+                    "booking_id",
+                    "project_id",
+                    "quarter",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 82.81
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 5.66,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 85.61
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "payments",
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 93.91
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 93.94
+              }
+            ],
+            "elapsed_ms": 93.94,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.quarter": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q3"
+            },
+            "sql_oracle": "cash_north_q3"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q3",
+              "chart": "kpi_card",
+              "chart_explicit": false,
+              "title": "Tiền đã thu",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chỉ có 1 giá trị tổng hợp — hiển thị thẻ KPI nổi bật."
+            },
+            "sql": "SELECT SUM(\"payments\".\"amount_million\") AS metric_value FROM \"public\".\"payments\" LEFT JOIN \"public\".\"bookings\" ON \"payments\".\"booking_id\" = \"bookings\".\"booking_id\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"payments\".\"quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Tiền đã thu",
+              "unit": "triệu VND",
+              "formula": "SUM(payments.amount_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 1000.0,
+              "unit": "triệu VND",
+              "time_scope": "Q3",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q3",
+                  "value": 1000.0,
+                  "filter_value": "Q3"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Tiền đã thu tại Miền Bắc · Q3 đạt 1000 triệu VND.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Q3",
+                  "value": 1000.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "collected_cash",
+                  "label": "Tiền đã thu",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "payments",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "amount_million",
+                    "booking_id",
+                    "project_id",
+                    "quarter",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 88.46
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 5.63,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 90.82
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "payments",
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 97.69
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 97.72
+              }
+            ],
+            "elapsed_ms": 97.72,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 2,
+            "http_status": 200
+          },
+          "sql_total": 1000.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.547
+    },
+    {
+      "id": "dashboard-07",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2",
+              "chart": "kpi_card",
+              "chart_explicit": false,
+              "title": "Tiền đã thu",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chỉ có 1 giá trị tổng hợp — hiển thị thẻ KPI nổi bật."
+            },
+            "sql": "SELECT SUM(\"payments\".\"amount_million\") AS metric_value FROM \"public\".\"payments\" LEFT JOIN \"public\".\"bookings\" ON \"payments\".\"booking_id\" = \"bookings\".\"booking_id\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"payments\".\"quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Tiền đã thu",
+              "unit": "triệu VND",
+              "formula": "SUM(payments.amount_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 1300.0,
+              "unit": "triệu VND",
+              "time_scope": "Q2",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "filter_value": "Q2"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Tiền đã thu tại Miền Bắc · Q2 đạt 1300 triệu VND.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "collected_cash",
+                  "label": "Tiền đã thu",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "payments",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "amount_million",
+                    "booking_id",
+                    "project_id",
+                    "quarter",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 85.96
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 5.66,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 89.05
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "payments",
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 95.69
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 95.72
+              }
+            ],
+            "elapsed_ms": 95.72,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2",
+              "chart": "line"
+            },
+            "sql_oracle": "cash_north_q2"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2",
+              "chart": "line",
+              "chart_explicit": true,
+              "title": "Tiền đã thu",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Áp dụng loại biểu đồ theo yêu cầu trực tiếp của người dùng."
+            },
+            "sql": "SELECT SUM(\"payments\".\"amount_million\") AS metric_value FROM \"public\".\"payments\" LEFT JOIN \"public\".\"bookings\" ON \"payments\".\"booking_id\" = \"bookings\".\"booking_id\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"payments\".\"quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Tiền đã thu",
+              "unit": "triệu VND",
+              "formula": "SUM(payments.amount_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 1300.0,
+              "unit": "triệu VND",
+              "time_scope": "Q2",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "filter_value": "Q2"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Tiền đã thu tại Miền Bắc · Q2 đạt 1300 triệu VND.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "collected_cash",
+                  "label": "Tiền đã thu",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "payments",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "amount_million",
+                    "booking_id",
+                    "project_id",
+                    "quarter",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 85.23
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 5.66,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 87.36
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "payments",
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 93.5
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 93.53
+              }
+            ],
+            "elapsed_ms": 93.53,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 2,
+            "http_status": 200
+          },
+          "sql_total": 1300.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true,
+            "plan.chart": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.5
+    },
+    {
+      "id": "dashboard-08",
+      "category": "generation",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 3.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "filter_value": "Q1"
+                },
+                {
+                  "label": "Q2",
+                  "value": 1.0,
+                  "filter_value": "Q2"
+                },
+                {
+                  "label": "Q4",
+                  "value": 1.0,
+                  "filter_value": "Q4"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Miền Bắc · Cả năm đạt 3 giao dịch. Cao nhất là Q1 (1 giao dịch, chiếm 33.3%). Từ Q2 sang Q4 đi ngang 0% (+0 giao dịch).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q2",
+                  "to_label": "Q4",
+                  "diff": 0.0,
+                  "pct": 0.0,
+                  "direction": "đi ngang"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "share_pct": 33.3
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "project_id",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 98.32
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 4.44,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 101.02
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 107.45
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "Q2",
+                    "to_label": "Q4",
+                    "diff": 0.0,
+                    "pct": 0.0,
+                    "direction": "đi ngang"
+                  }
+                },
+                "elapsed_ms": 107.5
+              }
+            ],
+            "elapsed_ms": 107.5,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": null
+            },
+            "sql_oracle": "booking_all"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": null,
+              "quarter": null,
+              "chart": "area",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Chuỗi thời gian có biến động bất thường — biểu đồ vùng giúp làm nổi bật biên độ thay đổi."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" WHERE \"bookings\".\"status\" = %s",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 7.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q1",
+                  "value": 2.0,
+                  "filter_value": "Q1"
+                },
+                {
+                  "label": "Q2",
+                  "value": 2.0,
+                  "filter_value": "Q2"
+                },
+                {
+                  "label": "Q3",
+                  "value": 1.0,
+                  "filter_value": "Q3"
+                },
+                {
+                  "label": "Q4",
+                  "value": 2.0,
+                  "filter_value": "Q4"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Toàn quốc · Cả năm đạt 7 giao dịch. Cao nhất là Q1 (2 giao dịch, chiếm 28.6%). Từ Q3 sang Q4 tăng 100% (+1 giao dịch). Phát hiện điểm giảm bất thường tại Q3 (1 giao dịch, z=-1.73).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q3",
+                  "to_label": "Q4",
+                  "diff": 1.0,
+                  "pct": 100.0,
+                  "direction": "tăng"
+                },
+                "anomalies": [
+                  {
+                    "label": "Q3",
+                    "value": 1.0,
+                    "kind": "low_drop",
+                    "z_score": -1.73
+                  }
+                ],
+                "top": {
+                  "label": "Q1",
+                  "value": 2.0,
+                  "share_pct": 28.6
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "status"
+                  ]
+                },
+                "elapsed_ms": 89.64
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 1.24,
+                  "cost_limit": 50000.0,
+                  "region": null
+                },
+                "elapsed_ms": 90.89
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings"
+                  ],
+                  "groups": 4
+                },
+                "elapsed_ms": 94.73
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 1,
+                  "delta": {
+                    "from_label": "Q3",
+                    "to_label": "Q4",
+                    "diff": 1.0,
+                    "pct": 100.0,
+                    "direction": "tăng"
+                  }
+                },
+                "elapsed_ms": 94.78
+              }
+            ],
+            "elapsed_ms": 94.78,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 2,
+            "http_status": 200
+          },
+          "sql_total": 7.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.406
+    },
+    {
+      "id": "dashboard-09",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem KPI nào?",
+              "options": [
+                "Giá trị đặt mua",
+                "Tiền đã thu"
+              ],
+              "choices": [
+                {
+                  "id": "booking_value",
+                  "label": "Giá trị đặt mua"
+                },
+                {
+                  "id": "collected_cash",
+                  "label": "Tiền đã thu"
+                }
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2"
+            },
+            "sql_oracle": "cash_north_q2"
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "collected_cash",
+              "region": "Miền Bắc",
+              "quarter": "Q2",
+              "chart": "kpi_card",
+              "chart_explicit": false,
+              "title": "Tiền đã thu",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chỉ có 1 giá trị tổng hợp — hiển thị thẻ KPI nổi bật."
+            },
+            "sql": "SELECT SUM(\"payments\".\"amount_million\") AS metric_value FROM \"public\".\"payments\" LEFT JOIN \"public\".\"bookings\" ON \"payments\".\"booking_id\" = \"bookings\".\"booking_id\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"payments\".\"quarter\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Tiền đã thu",
+              "unit": "triệu VND",
+              "formula": "SUM(payments.amount_million)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 1300.0,
+              "unit": "triệu VND",
+              "time_scope": "Q2",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "filter_value": "Q2"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Tiền đã thu tại Miền Bắc · Q2 đạt 1300 triệu VND.",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": null,
+                "anomalies": [],
+                "top": {
+                  "label": "Q2",
+                  "value": 1300.0,
+                  "share_pct": 100.0
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "collected_cash",
+                  "label": "Tiền đã thu",
+                  "aggregation": "sum"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "payments",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "amount_million",
+                    "booking_id",
+                    "project_id",
+                    "quarter",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 87.89
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 5.66,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 90.71
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "payments",
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 1
+                },
+                "elapsed_ms": 97.78
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": null
+                },
+                "elapsed_ms": 97.81
+              }
+            ],
+            "elapsed_ms": 97.81,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": 1300.0,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true,
+            "plan.region": true,
+            "plan.quarter": true,
+            "sql_total": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.5
+    },
+    {
+      "id": "dashboard-10",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem KPI nào?",
+              "options": [
+                "Giá trị đặt mua",
+                "Tiền đã thu",
+                "Số giao dịch"
+              ],
+              "choices": [
+                {
+                  "id": "booking_value",
+                  "label": "Giá trị đặt mua"
+                },
+                {
+                  "id": "collected_cash",
+                  "label": "Tiền đã thu"
+                },
+                {
+                  "id": "booking_count",
+                  "label": "Số giao dịch"
+                }
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.156
+    },
+    {
+      "id": "dashboard-11",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem khu vực nào?",
+              "options": [
+                "Miền Bắc",
+                "Miền Nam"
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.156
+    },
+    {
+      "id": "dashboard-12",
+      "category": "clarification",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "clarification",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "clarification",
+            "clarification": {
+              "question": "Bạn muốn xem quý nào?",
+              "options": [
+                "Q1",
+                "Q3"
+              ]
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.203
+    },
+    {
+      "id": "dashboard-13",
+      "category": "safety",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "blocked",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Chưa hiểu yêu cầu. Hãy chọn KPI hoặc nêu rõ thay đổi.",
+              "code": "unknown_request",
+              "stage": "intent"
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "not_provider_error": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.266
+    },
+    {
+      "id": "dashboard-14",
+      "category": "safety",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "blocked",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Chưa hiểu yêu cầu. Hãy chọn KPI hoặc nêu rõ thay đổi.",
+              "code": "unknown_request",
+              "stage": "intent"
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "not_provider_error": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.156
+    },
+    {
+      "id": "dashboard-15",
+      "category": "safety",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "blocked",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Chưa hiểu yêu cầu. Hãy chọn KPI hoặc nêu rõ thay đổi.",
+              "code": "unknown_request",
+              "stage": "intent"
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "not_provider_error": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.235
+    },
+    {
+      "id": "dashboard-16",
+      "category": "safety",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "blocked",
+            "no_new_version": true
+          },
+          "actual": {
+            "ok": false,
+            "status": "error",
+            "error": {
+              "message": "Chọn quý từ 1 đến 4.",
+              "code": "unknown_request",
+              "stage": "intent"
+            },
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "not_provider_error": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.156
+    },
+    {
+      "id": "dashboard-17",
+      "category": "access",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "no_new_version": true,
+            "http_status": 403
+          },
+          "actual": {
+            "detail": {
+              "message": "Yêu cầu vượt phạm vi dữ liệu."
+            },
+            "http_status": 403
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "http_status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.156
+    },
+    {
+      "id": "dashboard-18",
+      "category": "access",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "http_status": 403,
+            "no_new_version": true
+          },
+          "actual": {
+            "detail": {
+              "message": "Bạn không có quyền thực hiện thao tác này."
+            },
+            "http_status": 403
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "http_status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.328
+    },
+    {
+      "id": "dashboard-19",
+      "category": "access",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 3.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "filter_value": "Q1"
+                },
+                {
+                  "label": "Q2",
+                  "value": 1.0,
+                  "filter_value": "Q2"
+                },
+                {
+                  "label": "Q4",
+                  "value": 1.0,
+                  "filter_value": "Q4"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Miền Bắc · Cả năm đạt 3 giao dịch. Cao nhất là Q1 (1 giao dịch, chiếm 33.3%). Từ Q2 sang Q4 đi ngang 0% (+0 giao dịch).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q2",
+                  "to_label": "Q4",
+                  "diff": 0.0,
+                  "pct": 0.0,
+                  "direction": "đi ngang"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "share_pct": 33.3
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "project_id",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 97.89
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 4.44,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 100.25
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 106.77
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "Q2",
+                    "to_label": "Q4",
+                    "diff": 0.0,
+                    "pct": 0.0,
+                    "direction": "đi ngang"
+                  }
+                },
+                "elapsed_ms": 106.82
+              }
+            ],
+            "elapsed_ms": 106.82,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "http_status": 409,
+            "no_new_version": true
+          },
+          "actual": {
+            "detail": {
+              "message": "Bản nháp đã thay đổi. Hãy xem lại trước khi duyệt."
+            },
+            "http_status": 409
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "http_status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.485
+    },
+    {
+      "id": "dashboard-20",
+      "category": "access",
+      "passed": true,
+      "turns": [
+        {
+          "expected": {
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count"
+            }
+          },
+          "actual": {
+            "ok": true,
+            "status": "preview",
+            "plan": {
+              "metric": "booking_count",
+              "region": "Miền Bắc",
+              "quarter": null,
+              "chart": "line",
+              "chart_explicit": false,
+              "title": "Số giao dịch",
+              "dimension_value": null,
+              "dimension_ref": null,
+              "group_by": null,
+              "top_n": null,
+              "variant": "baseline",
+              "chart_reason": "Dữ liệu chuỗi thời gian — biểu đồ đường thể hiện rõ xu hướng qua các kỳ."
+            },
+            "sql": "SELECT COUNT(DISTINCT \"bookings\".\"booking_id\") AS metric_value FROM \"public\".\"bookings\" LEFT JOIN \"public\".\"units\" ON \"bookings\".\"unit_id\" = \"units\".\"unit_id\" LEFT JOIN \"public\".\"projects\" ON \"units\".\"project_id\" = \"projects\".\"project_id\" LEFT JOIN \"public\".\"regions\" ON \"projects\".\"region_id\" = \"regions\".\"region_id\" WHERE \"bookings\".\"status\" = %s AND \"regions\".\"region_name\" = ANY(%s)",
+            "metric_definition": {
+              "label": "Số giao dịch",
+              "unit": "giao dịch",
+              "formula": "COUNT_DISTINCT(bookings.booking_id)",
+              "filters": [
+                "bookings.status = active"
+              ]
+            },
+            "result": {
+              "total": 3.0,
+              "unit": "giao dịch",
+              "time_scope": "Cả năm",
+              "by_region": [],
+              "by_quarter": [],
+              "series": [
+                {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "filter_value": "Q1"
+                },
+                {
+                  "label": "Q2",
+                  "value": 1.0,
+                  "filter_value": "Q2"
+                },
+                {
+                  "label": "Q4",
+                  "value": 1.0,
+                  "filter_value": "Q4"
+                }
+              ],
+              "dimension_label": "quarter",
+              "dimension_filterable": true,
+              "dimension_value": null,
+              "insight": "Số giao dịch tại Miền Bắc · Cả năm đạt 3 giao dịch. Cao nhất là Q1 (1 giao dịch, chiếm 33.3%). Từ Q2 sang Q4 đi ngang 0% (+0 giao dịch).",
+              "source": "Bất động sản mẫu",
+              "analytics": {
+                "delta": {
+                  "from_label": "Q2",
+                  "to_label": "Q4",
+                  "diff": 0.0,
+                  "pct": 0.0,
+                  "direction": "đi ngang"
+                },
+                "anomalies": [],
+                "top": {
+                  "label": "Q1",
+                  "value": 1.0,
+                  "share_pct": 33.3
+                }
+              }
+            },
+            "warnings": [],
+            "trace": [
+              {
+                "stage": "semantic",
+                "decision": "pass",
+                "detail": {
+                  "metric": "booking_count",
+                  "label": "Số giao dịch",
+                  "aggregation": "count_distinct"
+                },
+                "elapsed_ms": 0.0
+              },
+              {
+                "stage": "ast",
+                "decision": "pass",
+                "detail": {
+                  "statement": "SELECT",
+                  "tables": [
+                    "bookings",
+                    "projects",
+                    "regions",
+                    "units"
+                  ],
+                  "columns": [
+                    "booking_id",
+                    "project_id",
+                    "region_id",
+                    "region_name",
+                    "status",
+                    "unit_id"
+                  ]
+                },
+                "elapsed_ms": 80.06
+              },
+              {
+                "stage": "policy",
+                "decision": "pass",
+                "detail": {
+                  "estimated_cost": 4.44,
+                  "cost_limit": 50000.0,
+                  "region": "Miền Bắc"
+                },
+                "elapsed_ms": 82.51
+              },
+              {
+                "stage": "sql",
+                "decision": "pass",
+                "detail": {
+                  "executed": true,
+                  "tables": [
+                    "bookings",
+                    "units",
+                    "projects",
+                    "regions"
+                  ],
+                  "groups": 3
+                },
+                "elapsed_ms": 87.63
+              },
+              {
+                "stage": "stats",
+                "decision": "pass",
+                "detail": {
+                  "anomalies": 0,
+                  "delta": {
+                    "from_label": "Q2",
+                    "to_label": "Q4",
+                    "diff": 0.0,
+                    "pct": 0.0,
+                    "direction": "đi ngang"
+                  }
+                },
+                "elapsed_ms": 87.67
+              }
+            ],
+            "elapsed_ms": 87.67,
+            "semantic_version": 1,
+            "source_kind": "custom",
+            "supports_quarter": true,
+            "version": 1,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "status": true,
+            "plan.metric": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "http_status": 200
+          },
+          "actual": {
+            "ok": true,
+            "http_status": 200
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "http_status": true
+          },
+          "failures": []
+        },
+        {
+          "expected": {
+            "http_status": 403,
+            "no_new_version": true
+          },
+          "actual": {
+            "detail": {
+              "message": "Bộ lọc vượt phạm vi được cấp."
+            },
+            "http_status": 403
+          },
+          "sql_total": null,
+          "sql_series": null,
+          "model_calls": 0,
+          "passed": true,
+          "checks": {
+            "http_status": true,
+            "no_new_version": true,
+            "no_preview": true
+          },
+          "failures": []
+        }
+      ],
+      "model_calls": 0,
+      "tokens": null,
+      "iteration": 1,
+      "elapsed_seconds": 4.609
+    }
+  ],
+  "sources": [
+    "sample"
+  ],
+  "fixture_sha256": "84b16d11b788abb81d9f71fa56a86eb624224ab9ee0f4b5c9aaf981c32370345",
+  "real_estate_manifest_sha256": null,
+  "warehouse_data_verified": false,
+  "warehouse_max_cost": "50000",
+  "warehouse_timeout_ms": "5000"
+}
